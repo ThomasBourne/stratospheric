@@ -4,11 +4,12 @@
 #include <SFML/Window/Keyboard.hpp>
 
 #include "../../utility/utility.hpp"
+#include "../abstract/serialisable.hpp"
 
 namespace engine {
     using Key = sf::Keyboard::Key;
 
-    class Keybinds {
+    class Keybinds : protected engine::Serialisable {
     public:
         Keybinds() = default;
 
@@ -22,8 +23,6 @@ namespace engine {
 
         Key menuOpen;
         Key menuClose;
-
-
     };
 }
 

@@ -21,7 +21,8 @@ namespace game {
         SplashScreen = 0,
         Game,
         Settings,
-        Terminate
+        Terminate,
+        VARIABLE_PreviousContext
     };
 
     namespace contexts {
@@ -77,7 +78,7 @@ namespace game {
         class Settings : public engine::Context {
             // Public functions
         public:
-            Settings(THE_BIG_THREE,  sf::Texture&, Contexts&, engine::Settings&);
+            Settings(THE_BIG_THREE, sf::Font&, sf::Texture&, Contexts&, engine::Settings&);
             void Reload();
             bool Poll(const std::optional<sf::Event>&, engine::Keybinds&, void*);
             void Physics(engine::Keybinds&);
@@ -90,6 +91,8 @@ namespace game {
         private:
             Contexts& previousContext;
             engine::Settings& configRef;
+            engine::Serialisable::Button returnButton;
+            engine::Serialisable::Button splashscreenButton;
             // Background freeze frame
             sf::Texture& captureTexture;
             sf::Sprite capture;

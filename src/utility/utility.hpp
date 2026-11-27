@@ -67,17 +67,21 @@ namespace utility {
         }
     }
 
-    std::string GetCWD();
+    extern std::string GetCWD();
 
     // TODO: Eventually enable custom resolution
-    void ReloadWindow(sf::RenderWindow&, bool);
-    sf::VideoMode GetCorrectVideoMode(bool isRequestingFullscreen);
-    sf::State GetCorrectWinState(bool isRequestingFullscreen);
+    extern void ReloadWindow(sf::RenderWindow&, bool);
+    extern sf::VideoMode GetCorrectVideoMode(bool isRequestingFullscreen);
+    extern sf::State GetCorrectWinState(bool isRequestingFullscreen);
 
-    StratErrorCodes SafeExit(int exitCode, StratErrorCodes (*WriteConfigToFile)(const std::string&));
+    extern StratErrorCodes SafeExit(int exitCode, StratErrorCodes (*WriteConfigToFile)(const std::string&));
 
     namespace logic {
-        void ResizeSpriteToWin(sf::Sprite&, const sf::View&);
+        extern void ResizeSpriteToWin(sf::Sprite&, const sf::View&);
+        template<typename T>
+        extern T CentrePointToWidth(T, T);
+        template<typename T>
+        extern sf::Vector2<T> CentreObjectToObject(sf::Vector2<T>, sf::Vector2<T>);
     }
 }
 

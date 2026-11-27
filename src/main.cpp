@@ -42,13 +42,21 @@ void ChangeCurrentContext(
 	sf::View& viewGame,
 	sf::View& viewUI
 ) {
-	previousContext = selectedContext;
+	previousContext =
+		nextContext == game::Contexts::VARIABLE_PreviousContext ?
+		previousContext :
+		selectedContext;
+	
 	// TODO: Add Context::Unload() function
 	// contexts[*currentContext]->Unload();
 	if (nextContext == g::Contexts::Terminate) {
 		util::SafeExit(0, SettingsFileWriteWrapper);
 	}
-	selectedContext = nextContext;
+	selectedContext =
+		nextContext == game::Contexts::VARIABLE_PreviousContext ?
+		previousContext :
+		nextContext;
+
 	contexts[selectedContext]->Reload();
 }
 
@@ -87,7 +95,7 @@ int main() {
 	#define BIG_THREE_INIT window, viewGame, viewUI
 	g::contexts::SplashScreen contextSplashScreen{ BIG_THREE_INIT, defaultFont, splashScreenTexture };
 	g::contexts::Game contextGame{ BIG_THREE_INIT, tilemapTexture, playerTexture, sheepTexture, ui };
-	g::contexts::Settings contextSettings{ BIG_THREE_INIT, screenshotTexture, previousContext, settings };
+	g::contexts::Settings contextSettings{ BIG_THREE_INIT, defaultFont, screenshotTexture, previousContext, settings };
 
 	// Map Contexts
 	ContextList_t contexts {

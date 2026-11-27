@@ -4,34 +4,12 @@
 #include <vector>
 
 #include "../../utility/utility.hpp"
+#include "../abstract/serialisable.hpp"
 
 #include "keybinds.hpp"
 
 namespace engine {
-    class Settings {
-        // Public Classes
-    public:
-        struct Value {
-            sf::Text renderedOutput;
-            std::string lText;
-            std::string rText;
-            std::string fullText;
-            Value(sf::Font&);
-            void SetLText(const std::string);
-            void SetRText(const std::string);
-            virtual void ChangeValue();
-        private:
-            void ComputeText();
-        };
-        struct ToggleValue : public Value {
-            bool* value;
-            ToggleValue(sf::Font&, std::string, bool*);
-            void ChangeValue();
-
-        private:
-            static std::string BoolToString(bool&);
-        };
-
+    class Settings : public engine::Serialisable {
         // Public Members
     public:
         bool fpsEnabled;

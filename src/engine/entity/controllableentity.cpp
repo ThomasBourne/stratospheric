@@ -16,16 +16,20 @@ void engine::ControllableEntity::RunPhysics(engine::Tilemap& tilemap, engine::Ke
 	// To set speed do this formula:
 	// TODO: Lower this to entity animation too so that the step is decoupled from the frame rate
 	// (1.5 * (200/60)) * 60
-    constexpr float stepWeight{ 1.5f };
+    constexpr float stepWeight{ 2.f };
 
-    // TODO: Current implementation will enable sideways movement to be quicker than L-R & U-D
-    // Must take in vec2f of magnitude (0-1, 0-1) then perform calculation with stepWeight to determine where on the circle the 2 points are 
-	const sf::Vector2f cardinality {
-        stepWeight * sf::Keyboard::isKeyPressed(keybinds.playerRight) +
-        -stepWeight * sf::Keyboard::isKeyPressed(keybinds.playerLeft),
-        stepWeight * sf::Keyboard::isKeyPressed(keybinds.playerDown) +
-        -stepWeight * sf::Keyboard::isKeyPressed(keybinds.playerUp)
+	sf::Vector2f cardinality {
+        1.f * sf::Keyboard::isKeyPressed(keybinds.playerRight) +
+        -1.f * sf::Keyboard::isKeyPressed(keybinds.playerLeft),
+        1.f * sf::Keyboard::isKeyPressed(keybinds.playerDown) +
+        -1.f * sf::Keyboard::isKeyPressed(keybinds.playerUp)
     };
+	// Normalise movement around circle
+	const float vectorLength = cardinality.length();
+	// TODO: This should be done without using a branch somehow
+	if (vectorLength > 0) {
+		cardinality = cardinality * (stepWeight / vectorLength);
+	}
 
 	shape.move(sf::Vector2f(cardinality.x, 0.f));
 	sf::Vector2<bool> collisionData = tilemap.GetCollisionData(this->shape.getGlobalBounds());

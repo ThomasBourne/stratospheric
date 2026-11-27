@@ -79,3 +79,27 @@ void utility::logic::ResizeSpriteToWin(sf::Sprite& sprite, const sf::View& view)
         )
     );
 }
+
+template <typename T>
+T utility::logic::CentrePointToWidth(T width, T point) {
+    return width / static_cast<T>(2) - point / static_cast<T>(2);
+}
+
+// TODO: Figure out a nice way to make this generation into a macro
+template float utility::logic::CentrePointToWidth(float width, float point);
+template int utility::logic::CentrePointToWidth(int width, int point);
+template unsigned int utility::logic::CentrePointToWidth(unsigned int width, unsigned int point);
+template size_t utility::logic::CentrePointToWidth(size_t width, size_t point);
+
+template <typename T>
+sf::Vector2<T> utility::logic::CentreObjectToObject(sf::Vector2<T> bigShape, sf::Vector2<T> smallShape) {
+    return {
+        CentrePointToWidth<T>(bigShape.x, smallShape.x),
+        CentrePointToWidth<T>(bigShape.y, smallShape.y),
+    };
+}
+
+template sf::Vector2<float> utility::logic::CentreObjectToObject(sf::Vector2<float> bigShape, sf::Vector2<float> smallShape);
+template sf::Vector2<int> utility::logic::CentreObjectToObject(sf::Vector2<int> bigShape, sf::Vector2<int> smallShape);
+template sf::Vector2<unsigned int> utility::logic::CentreObjectToObject(sf::Vector2<unsigned int> bigShape, sf::Vector2<unsigned int> smallShape);
+template sf::Vector2<size_t> utility::logic::CentreObjectToObject(sf::Vector2<size_t> bigShape, sf::Vector2<size_t> smallShape);

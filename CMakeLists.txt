@@ -23,10 +23,10 @@ add_executable(
     src/game/contexts/game.cpp
     src/game/contexts/settings.cpp
     
+    src/engine/abstract/serialisable.cpp
     src/engine/context/context.cpp
     src/engine/settings/settings.cpp
     src/engine/settings/keybinds.cpp
-    src/engine/settings/value.cpp
     src/engine/tilemap/tilemap.cpp
     src/engine/entity/entity.cpp
     src/engine/entity/controllableentity.cpp
